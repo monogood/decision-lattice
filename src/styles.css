@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0c0a;
+  --color-panel: #161814;
+  --color-paper: #eceae2;
+  --color-muted: #b4b8ac;
+  --color-faint: #8d9286;
+  --color-line: #2c3028;
+  --color-celadon: #8fa892;
+  --color-celadon-dim: #1c2820;
+  --color-brick: #c45c4a;
+  --color-brick-dim: #2a1814;
+  --font-sans: "IBM Plex Sans JP", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-display: "Shippori Mincho", "Yu Mincho", "Iowan Old Style", serif;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100%;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .press {
+    transition-property: transform, background-color, border-color, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-smooth);
+  }
+
+  .press:active {
+    transform: scale(0.98);
+  }
+
+  .rise {
+    animation: rise 400ms var(--ease-smooth) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lattice-grid {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-paper) 7%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press {
+    transition: none;
+  }
+
+  .press:active {
+    transform: none;
+  }
+
+  .rise {
+    animation: none;
+  }
+}
